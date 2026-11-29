@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Millstone Paving & Driveways</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="description" content="Block paving, tarmac and resin-bound driveways across Dublin and Leinster. Free on-site survey and a fixed written price.">
+<meta property="og:title" content="Millstone Paving & Driveways">
+<meta property="og:description" content="Block paving, tarmac and resin-bound driveways across Dublin and Leinster. Free on-site survey and a fixed written price.">
+<meta property="og:image" content="https://alexcracut777.github.io/MillstonePavingDemo/thumb.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a sturdy local trade firm, plain-spoken, proud of neat joints.
+   IDEA: the page behaves like a paving merchant's sample board: kerb courses split the sections, real block patterns are the swatches.
+   PICTURE: the scroll-driven drive going in, then a live herringbone you can recolour.
+   COLOUR and TYPE: wet slate, jointing sand, plant-machine yellow; Archivo stretched wide for headings, normal width for text.
+   LAYOUT: full-bleed bands, left-aligned text, one sticky call bar on phones. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#1d2124);--ink:light-dark(#1f2326,#eceae4);--mute:light-dark(#5d6368,#a9adb0);
+  --sand:light-dark(#e8dcc0,#3a352b);--sandink:light-dark(#2a2620,#efe6d2);
+  --slate:#2b3034;--slate2:#363c41;--on-slate:#eceae4;--yellow:#f3c623;--line:light-dark(#d9dbd8,#3a4045);
+  --card:light-dark(#f4f4f2,#262b2f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip}
+h1,h2,h3{font-variation-settings:"wdth" 118;font-weight:800;line-height:1.05;text-wrap:balance;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.4vw,48px)}h3{font-size:20px;font-weight:700}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute)}
+.kerb{height:16px;background:repeating-linear-gradient(90deg,#4b5156 0 52px,#2b3034 52px 55px);border-block:2px solid #2b3034}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;border:2px solid transparent;font-variation-settings:"wdth" 108}
+.btn.go{background:var(--yellow);color:#1f2326}
+.btn.go:hover{background:#ffd640}
+.btn.ghost{border-color:currentColor;background:transparent;color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;padding:12px max(4vw,16px);color:#fff;transition:background .3s}
+.nav.solid{background:rgba(32,36,39,.94);backdrop-filter:blur(8px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo svg{width:38px;height:38px;flex:none}
+.logo b{display:block;font-size:19px;font-variation-settings:"wdth" 125;font-weight:900;line-height:1}
+.logo small{display:block;font-size:12px;opacity:.8;letter-spacing:.02em}
+.nav nav{display:flex;gap:20px;font-size:15px}
+.nav nav a{text-decoration:none;opacity:.85}.nav nav a:hover{opacity:1;text-decoration:underline}
+.nav .tel{font-weight:700;text-decoration:none;white-space:nowrap}
+@media(max-width:960px){.nav nav{display:none}}
+@media(max-width:520px){.nav .tel{display:none}.nav .btn{min-height:42px;padding:0 14px}}
+
+/* hero scroll */
+#hero{position:relative;height:440vh;background:#1f2326}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#film{position:absolute;inset:0;width:100%;height:100%;display:block}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,23,25,.55) 0,rgba(20,23,25,0) 22%,rgba(20,23,25,0) 52%,rgba(20,23,25,.78) 100%)}
+.cap{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(92px,14vh,140px);color:#fff;max-width:640px;opacity:0;transform:translateY(12px);transition:opacity .45s,transform .45s}
+.cap.on{opacity:1;transform:none}
+.cap p{font-size:clamp(20px,2.4vw,28px);font-weight:600;line-height:1.25;font-variation-settings:"wdth" 106;margin:0;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.cap h1{font-size:clamp(38px,6vw,76px);margin:0 0 14px;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.cap .sub{font-size:clamp(16px,1.6vw,19px);font-weight:400;max-width:52ch;margin-bottom:22px}
+.cap .row{display:flex;flex-wrap:wrap;gap:12px}
+.intro .hint{display:inline-flex;gap:10px;align-items:center;margin-top:18px;font-size:15px;opacity:.85}
+.hint i{width:22px;height:34px;border:2px solid #fff;border-radius:12px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;background:#fff;border-radius:2px;animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(10px);opacity:0}}
+.steps{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:28px;display:flex;gap:4px;list-style:none;margin:0;padding:0;color:#fff;font-size:13px}
+.steps li{flex:1;padding-top:10px;border-top:4px solid rgba(255,255,255,.25);opacity:.6;transition:.3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.steps li.done{border-color:var(--yellow);opacity:1}
+@media(max-width:600px){.steps li span{display:none}}
+.loading{position:absolute;top:84px;right:max(5vw,16px);color:#fff;font-size:13px;opacity:.7}
+
+/* promises */
+.promise{background:var(--sand);color:var(--sandink)}
+.promise ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.promise li b{display:block;font-size:19px;font-variation-settings:"wdth" 112;margin-bottom:4px}
+.promise li{font-size:15.5px}
+@media(max-width:860px){.promise ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.promise ul{grid-template-columns:1fr}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:36px}
+.svc article{display:grid;grid-template-columns:84px 1fr;gap:20px;padding:24px 0;border-top:1px solid var(--line)}
+.svc p{margin:0;color:var(--mute);font-size:15.5px}
+.svc .t{display:block;margin-top:6px;font-size:14px;font-weight:600;color:var(--ink)}
+.sw{width:84px;height:84px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.sw.block{background:repeating-linear-gradient(0deg,transparent 0 13px,#cbbd98 13px 15px),repeating-linear-gradient(90deg,#41464a 0 26px,#cbbd98 26px 28px);background-color:#41464a}
+.sw.tar{background:radial-gradient(#5a5f63 1px,transparent 1.5px) 0 0/6px 6px,radial-gradient(#26292b 1px,transparent 1.5px) 3px 3px/7px 7px,#34383b}
+.sw.resin{background:radial-gradient(#d9c49a 2px,transparent 2.5px) 0 0/9px 9px,radial-gradient(#8f7650 2px,transparent 2.5px) 4px 5px/8px 8px,radial-gradient(#efe4cc 1.5px,transparent 2px) 2px 1px/7px 7px,#b39a70}
+.sw.patio{background:repeating-linear-gradient(0deg,transparent 0 40px,#bfb9ac 40px 43px),repeating-linear-gradient(90deg,#9c9c96 0 40px,#bfb9ac 40px 43px)}
+.sw.kerb2{background:linear-gradient(180deg,#7fb35d 0 34%,#2f3337 34% 40%,transparent 40%),repeating-linear-gradient(90deg,#55595d 0 20px,#2f3337 20px 22px)}
+.sw.drain{background:linear-gradient(180deg,#41464a 0 36%,transparent 36% 64%,#41464a 64%),repeating-linear-gradient(90deg,#9aa0a4 0 4px,#1e2124 4px 9px)}
+@media(max-width:760px){.svc{grid-template-columns:1fr}}
+
+/* before/after */
+.dark{background:var(--slate);color:var(--on-slate)}
+.dark .lead{color:#b9bdbf}
+.ba{position:relative;margin-top:32px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#111;user-select:none;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba .top{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:var(--yellow);pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:var(--x,50%);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.ba .tag{position:absolute;top:14px;padding:4px 10px;border-radius:4px;background:rgba(20,23,25,.75);color:#fff;font-size:14px;font-weight:700}
+.ba .tl{left:14px}.ba .tr{right:14px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba:has(input:focus-visible){outline:3px solid var(--yellow);outline-offset:3px}
+.note{font-size:13.5px;color:var(--mute);margin-top:12px}
+.dark .note{color:#9da2a5}
+
+/* designer */
+.designer{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:32px}
+.stage{perspective:1100px;border-radius:8px;background:linear-gradient(180deg,#8fb56f 0 30%,#6f9852 100%);padding:clamp(10px,2vw,24px) clamp(12px,3vw,36px) clamp(14px,2vw,24px);overflow:hidden}
+#pave{display:block;width:100%;aspect-ratio:4/3;transform:rotateX(36deg) scale(1.16);transform-origin:50% 70%;border-radius:2px;box-shadow:0 30px 40px -20px rgba(0,0,0,.6)}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-weight:700;margin-bottom:10px;font-variation-settings:"wdth" 110}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:6px;border:2px solid var(--line);font-size:15px;font-weight:600;cursor:pointer;background:var(--bg)}
+.chips input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.chips input:focus-visible+span{outline:3px solid var(--yellow);outline-offset:2px}
+.dot{width:18px;height:18px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.picked{font-size:15px;color:var(--mute);margin:4px 0 18px}
+@media(max-width:860px){.designer{grid-template-columns:1fr}}
+
+/* quote */
+.quote{background:var(--sand);color:var(--sandink)}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px;align-items:start}
+.field{margin-bottom:18px}
+.field label,.lbl{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.dims{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+input[type=number],input[type=text],input[type=tel],select,textarea{width:100%;min-height:48px;padding:10px 12px;font:inherit;font-size:16px;border-radius:6px;border:2px solid rgba(42,38,32,.25);background:light-dark(#fffdf8,#2a2620);color:inherit}
+textarea{min-height:96px;resize:vertical}
+input[type=range]{width:100%;accent-color:#2b3034;height:28px}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:15.5px;cursor:pointer;border-top:1px solid rgba(42,38,32,.15)}
+.checks input{width:22px;height:22px;margin:2px 0 0;accent-color:#2b3034;flex:none}
+.checks em{font-style:normal;opacity:.7;margin-left:auto;white-space:nowrap;padding-left:12px}
+.result{background:var(--slate);color:var(--on-slate);border-radius:8px;padding:clamp(20px,3vw,32px)}
+.result .price{font-size:clamp(36px,5vw,56px);font-weight:900;font-variation-settings:"wdth" 116;line-height:1;margin:6px 0 10px;white-space:nowrap}
+.result .what{color:#c9ccce;margin:0 0 18px}
+.result .fine{font-size:13.5px;color:#9da2a5;margin:14px 0 0}
+.result form{margin-top:22px;border-top:1px solid #4a5055;padding-top:22px}
+.result input,.result textarea,.result select{border-color:#4a5055;background:#22272a;color:#eceae4}
+.result .btn{width:100%;margin-top:6px}
+.thanks{display:none}.sent .thanks{display:block}.sent form{display:none}
+.thanks h3{color:var(--yellow)}
+.err{color:#ffb3a1;font-size:14px;margin:-10px 0 14px;display:none}
+@media(max-width:860px){.qgrid{grid-template-columns:1fr}}
+
+/* process */
+.proc{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));counter-reset:s}
+.proc li{counter-increment:s;padding:0 18px 0 0;position:relative}
+.proc li::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--slate);color:var(--yellow);font-weight:900;margin-bottom:14px;position:relative;z-index:1}
+.proc li::after{content:"";position:absolute;top:20px;left:42px;right:0;height:2px;background:var(--line)}
+.proc li:last-child::after{display:none}
+.proc b{display:block;font-size:17px;margin-bottom:2px}
+.proc .d{display:block;font-size:13.5px;font-weight:700;color:var(--mute);margin-bottom:8px}
+.proc p{font-size:15px;color:var(--mute);margin:0}
+@media(max-width:860px){.proc{grid-template-columns:1fr;gap:22px}.proc li{display:grid;grid-template-columns:42px 1fr;gap:0 16px;padding:0}.proc li::before{margin:0;grid-row:span 3}.proc li::after{top:44px;left:20px;right:auto;width:2px;bottom:-22px;height:auto}}
+
+/* faq + contact */
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:24px;line-height:1;font-weight:400}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--mute);margin:-4px 0 18px}
+.contact dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:16px}
+.contact dt{font-weight:700}.contact dd{margin:0}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
+.areas li{padding:6px 12px;border-radius:4px;background:var(--card);font-size:14.5px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+
+footer{background:#1a1d20;color:#c9ccce;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+.ltbs{background:#0f1a12;color:#d8f5df;padding:18px max(5vw,16px);font-size:15px}
+.ltbs .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.ltbs a{color:#7dff9b;font-weight:700}
+.mbar{display:none}
+@media(max-width:700px){
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(32,36,39,.96);transform:translateY(110%);transition:transform .3s}
+  .mbar.on{transform:none}
+  .mbar .btn{min-height:46px}
+  .mbar .ghost{color:#fff}
+  body{padding-bottom:0}
+  footer{padding-bottom:90px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Millstone Paving and Driveways, back to top">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f3c623"/><circle cx="20" cy="20" r="15" fill="#2b3034"/><g fill="#d9cfb6"><rect x="9" y="12" width="10" height="5" rx=".6"/><rect x="19.6" y="12" width="5" height="10" rx=".6"/><rect x="14" y="17.6" width="5" height="10" rx=".6"/><rect x="19.6" y="22.6" width="10" height="5" rx=".6"/><rect x="25.2" y="12.4" width="5" height="9.6" rx=".6"/></g></svg>
+    <span><b>Millstone</b><small>Paving & Driveways</small></span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#services">Services</a><a href="#work">Our work</a><a href="#design">Design your drive</a><a href="#quote">Price guide</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="tel" href="tel:+35315550142">01 555 0142</a>
+  <a class="btn go" href="#quote">Free quote</a>
+</header>
+
+<main id="top">
+<section id="hero" aria-label="Watch a driveway being laid as you scroll">
+  <div class="stick">
+    <canvas id="film" role="img" aria-label="An old cracked tarmac driveway is dug out, a stone base is laid, then charcoal herringbone block paving goes down and evening sun comes out."></canvas>
+    <div class="shade"></div>
+    <div class="loading" id="loading">Loading the film…</div>
+
+    <div class="cap intro on" data-from="0" data-to=".07">
+      <h1>Millstone Paving & Driveways</h1>
+      <p>Block paving, tarmac and resin-bound driveways across Dublin and Leinster.</p>
+      <span class="hint"><i></i>Scroll to watch a driveway go in</span>
+    </div>
+    <div class="cap" data-from=".08" data-to=".2"><p>Cracks, weeds and puddles at the front door. We've all seen it.</p></div>
+    <div class="cap" data-from=".22" data-to=".33"><p>The old surface comes up and goes away with us. Down to a firm, level base.</p></div>
+    <div class="cap" data-from=".36" data-to=".56"><p>Then every block is laid and cut by hand, with a tight border to hold it all in.</p></div>
+    <div class="cap" data-from=".6" data-to=".78"><p>Sanded, compacted and ready to drive on.</p></div>
+    <div class="cap" data-from=".82" data-to="1.01">
+      <h1>A driveway you're glad to come home to.</h1>
+      <p class="sub">Free on-site survey and a fixed written price. No surprises on the day.</p>
+      <div class="row"><a class="btn go" href="#quote">Get a free quote</a><a class="btn ghost" href="#design">Design your drive</a></div>
+    </div>
+
+    <ol class="steps" aria-hidden="true">
+      <li data-at="0">1<span> Old drive</span></li>
+      <li data-at=".22">2<span> Dig-out</span></li>
+      <li data-at=".3">3<span> Sub-base</span></li>
+      <li data-at=".38">4<span> Laying</span></li>
+      <li data-at=".6">5<span> Finished</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band promise" aria-label="What you can expect">
+  <ul class="wrap">
+    <li><b>Free on-site survey</b>We measure, check the levels and the drainage, and talk you through the options.</li>
+    <li><b>A fixed written price</b>What we quote is what you pay. Any change is agreed with you first.</li>
+    <li><b>Old surface taken away</b>Dig-out, skip and disposal are in the price, not an extra.</li>
+    <li><b>Same crew start to finish</b>The people who survey your drive are the people who lay it.</li>
+  </ul>
+</section>
+<div class="kerb" aria-hidden="true"></div>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>What we lay</h2>
+    <p class="lead">Most jobs are front driveways, but we do back patios, paths and side entrances too. Every job starts with a proper dig-out and a compacted stone base, because that's what stops a drive sinking.</p>
+    <div class="svc">
+      <article><div class="sw block" aria-hidden="true"></div><div><h3>Block paving</h3><p>Herringbone, basketweave or stretcher bond, in charcoal, brindle, silver or buff, with a contrasting border.</p><span class="t">Usually 4–6 days</span></div></article>
+      <article><div class="sw tar" aria-hidden="true"></div><div><h3>Tarmac</h3><p>Hot-laid in two coats on a new base, with block or granite edging so the edges never crumble.</p><span class="t">Usually 2–3 days</span></div></article>
+      <article><div class="sw resin" aria-hidden="true"></div><div><h3>Resin-bound gravel</h3><p>A smooth, permeable finish that lets rain soak through. No loose stones, no weeds.</p><span class="t">Usually 3–4 days</span></div></article>
+      <article><div class="sw patio" aria-hidden="true"></div><div><h3>Patios and paths</h3><p>Porcelain, sandstone or concrete slabs laid on a full mortar bed, with a fall so water runs off.</p><span class="t">Usually 3–5 days</span></div></article>
+      <article><div class="sw kerb2" aria-hidden="true"></div><div><h3>Kerbs, edging and walls</h3><p>New kerbs, raised beds and low walls to finish the drive and hold the lawn in.</p><span class="t">Added to any job</span></div></article>
+      <article><div class="sw drain" aria-hidden="true"></div><div><h3>Drainage</h3><p>Channel drains at the gate and soakaways, so water stays off the road and away from the house.</p><span class="t">Added to any job</span></div></article>
+    </div>
+  </div>
+</section>
+
+<div class="kerb" aria-hidden="true"></div>
+<section class="band dark" id="work">
+  <div class="wrap">
+    <h2>Same drive, five days apart</h2>
+    <p class="lead">Drag the yellow handle to compare. The front of the house didn't change; the drive did.</p>
+    <div class="ba" id="ba" style="--x:50%">
+      <img src="img/after.webp" alt="After: a new charcoal herringbone block-paved driveway with a dark border, in evening sun." loading="lazy">
+      <img class="top" src="img/before.webp" alt="Before: a cracked tarmac driveway with weeds and puddles." loading="lazy">
+      <span class="tag tl">Before</span><span class="tag tr">After</span>
+      <div class="bar"></div>
+      <div class="knob" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f2326" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+      <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Compare before and after: slide left for after, right for before">
+    </div>
+    <p class="note">Sample project images for this demo site.</p>
+  </div>
+</section>
+<div class="kerb" aria-hidden="true"></div>
+
+<section class="band" id="design">
+  <div class="wrap">
+    <h2>Design your drive</h2>
+    <p class="lead">Pick a pattern and colours and see them together before we come out. We'll bring real samples to the survey.</p>
+    <div class="designer">
+      <div class="stage"><canvas id="pave" width="960" height="720" role="img" aria-label="Preview of the chosen paving pattern and colours"></canvas></div>
+      <div>
+        <fieldset><legend>Pattern</legend><div class="chips" id="patterns"></div></fieldset>
+        <fieldset><legend>Block colour</legend><div class="chips" id="colours"></div></fieldset>
+        <fieldset><legend>Border colour</legend><div class="chips" id="borders"></div></fieldset>
+        <p class="picked" id="picked" aria-live="polite"></p>
+        <a class="btn go" href="#quote" id="useDesign">Use this in my quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band quote" id="quote">
+  <div class="wrap">
+    <h2>What will my drive cost?</h2>
+    <p class="lead" style="color:inherit;opacity:.8">Measure the drive roughly, choose a surface and get a guide price straight away. We confirm a fixed price after the free survey.</p>
+    <div class="qgrid">
+      <div>
+        <div class="dims">
+          <div class="field"><label for="len">Length (metres)</label><input type="number" id="len" min="2" max="40" step="0.5" value="8" inputmode="decimal"><input type="range" id="lenR" min="2" max="30" step="0.5" value="8" aria-label="Length slider"></div>
+          <div class="field"><label for="wid">Width (metres)</label><input type="number" id="wid" min="2" max="30" step="0.5" value="5" inputmode="decimal"><input type="range" id="widR" min="2" max="20" step="0.5" value="5" aria-label="Width slider"></div>
+        </div>
+        <div class="field"><label for="surface">Surface</label>
+          <select id="surface"><option value="block">Block paving</option><option value="tar">Tarmac</option><option value="resin">Resin-bound gravel</option></select>
+        </div>
+        <div class="checks" role="group" aria-label="Extras">
+          <span class="lbl">Extras</span>
+          <label><input type="checkbox" id="xDig" checked> Dig out and take away the old surface<em>per m²</em></label>
+          <label><input type="checkbox" id="xDrain"> Channel drain across the entrance<em>fixed</em></label>
+          <label><input type="checkbox" id="xKerb"> New kerbs along the lawn edge<em>per metre</em></label>
+          <label><input type="checkbox" id="xLights"> Low-level drive lights, set of six<em>fixed</em></label>
+        </div>
+      </div>
+      <div class="result" id="result" aria-live="polite">
+        <div class="lbl" style="margin:0">Guide price</div>
+        <div class="price" id="price">€0</div>
+        <p class="what" id="what"></p>
+        <p class="fine">Includes VAT, labour and materials. Prices on this demo site are for illustration only.</p>
+        <form id="lead" novalidate>
+          <div class="field"><label for="nm">Your name</label><input type="text" id="nm" autocomplete="name" required></div>
+          <div class="field"><label for="ph">Phone</label><input type="tel" id="ph" autocomplete="tel" required></div>
+          <p class="err" id="err">Add your name and a phone number so we can ring you back.</p>
+          <div class="field"><label for="area">Eircode or area</label><input type="text" id="area" autocomplete="postal-code" placeholder="e.g. D22 or Lucan"></div>
+          <div class="field"><label for="when">Best time to call</label><select id="when"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+          <div class="field"><label for="msg">Anything we should know?</label><textarea id="msg" placeholder="Gate width, a slope, a manhole, where you park…"></textarea></div>
+          <button class="btn go" type="submit">Book my free survey</button>
+        </form>
+        <div class="thanks" id="thanks"><h3>Survey requested</h3><p id="thanksTxt"></p><p class="fine">This is a demo site, so nothing was sent.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="kerb" aria-hidden="true"></div>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <h2>How a job runs</h2>
+    <p class="lead">A typical block-paved front drive of around 40 m², from first call to parking on it.</p>
+    <ol class="proc">
+      <li><b>Survey and fixed price</b><span class="d">Within the week</span><p>We measure, check levels and drainage, and send a written quote.</p></li>
+      <li><b>Dig-out</b><span class="d">Day 1</span><p>Old surface broken out and taken away, ground dug to depth.</p></li>
+      <li><b>Base and drainage</b><span class="d">Day 2</span><p>Stone sub-base laid in layers and compacted. Channel drain set.</p></li>
+      <li><b>Laying</b><span class="d">Days 3–4</span><p>Border set in concrete, blocks laid and every edge cut by hand.</p></li>
+      <li><b>Sand and handover</b><span class="d">Day 5</span><p>Kiln-dried sand brushed in, compacted, washed down. Keys back to you.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="contact" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <h2>Questions people ask</h2>
+      <details><summary>Can I park on it straight away?</summary><p>On block paving and tarmac, yes, once we hand over. Resin-bound needs about a day to cure, so plan to park on the road that night.</p></details>
+      <details><summary>Will weeds come up through the joints?</summary><p>A proper base, a weed membrane and kiln-dried sand keep most of them out. A sealer on block paving makes it harder still. Any that blow in sit on top and brush off.</p></details>
+      <details><summary>Where does the rainwater go?</summary><p>We lay every drive with a fall away from the house. Where it drops toward the road, a channel drain at the entrance catches it and sends it to a soakaway.</p></details>
+      <details><summary>Do I need to be home while you work?</summary><p>Only at the start and the end. We need access to an outside tap, and you'll need to park off the drive for the week.</p></details>
+      <details><summary>How do I pay?</summary><p>A deposit to book your start date, and the balance when you're happy with the finished drive. Card or bank transfer.</p></details>
+    </div>
+    <div class="contact">
+      <h2>Talk to us</h2>
+      <dl>
+        <dt>Phone</dt><dd><a href="tel:+35315550142">01 555 0142</a></dd>
+        <dt>WhatsApp</dt><dd>087 555 0142</dd>
+        <dt>Email</dt><dd>hello@millstonepaving.example</dd>
+        <dt>Hours</dt><dd>Mon–Fri 8am–6pm, Sat 9am–1pm</dd>
+      </dl>
+      <h3 style="margin-top:28px">Where we work</h3>
+      <ul class="areas"><li>Dublin</li><li>Kildare</li><li>Meath</li><li>Wicklow</li><li>Louth</li><li>North Wexford</li></ul>
+      <p class="note">Contact details on this demo site are not real.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="kerb" aria-hidden="true"></div>
+<footer class="band" style="padding-block:28px">
+  <div class="wrap"><span>© Millstone Paving & Driveways. A fictional business.</span><span>Block paving, tarmac, resin-bound and patios</span></div>
+</footer>
+<div class="ltbs"><div class="wrap"><span>This is a demo website by Let There Be Sites. Want one like it for your business?</span><span><a href="https://lettherebesites.ie">lettherebesites.ie</a> &nbsp; <a href="https://wa.me/353896013554">WhatsApp 089 601 3554</a></span></div></div>
+
+<div class="mbar" id="mbar"><a class="btn ghost" href="tel:+35315550142">Call us</a><a class="btn go" href="#quote">Free quote</a></div>
+
+<script>
+{
+/* ---------- scroll film ---------- */
+const N=125, imgs=new Array(N), ok=new Uint8Array(N);
+const cv=document.getElementById('film'), cx=cv.getContext('2d');
+const hero=document.getElementById('hero'), caps=[...document.querySelectorAll('.cap')], steps=[...document.querySelectorAll('.steps li')];
+const nav=document.getElementById('nav'), mbar=document.getElementById('mbar'), loading=document.getElementById('loading');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0, target=0, drawn=-1, loadedCount=0;
+const src=i=>'frames/f'+String(i+1).padStart(3,'0')+'.webp';
+const order=[];[16,8,4,2,1].forEach(s=>{for(let i=0;i<N;i+=s)if(!order.includes(i))order.push(i)});if(!order.includes(N-1))order.splice(1,0,N-1);
+let qi=0;
+function loadNext(){
+  if(qi>=order.length)return;
+  const i=order[qi++], im=new Image();
+  im.decoding='async';
+  im.onload=()=>{imgs[i]=im;ok[i]=1;loadedCount++;if(loadedCount===N)loading.remove();else loading.textContent='Loading the film… '+Math.round(loadedCount/N*100)+'%';drawn=-1;loadNext()};
+  im.onerror=()=>{loadedCount++;loadNext()};
+  im.src=src(i);
+}
+for(let k=0;k<4;k++)loadNext();
+function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);drawn=-1}
+function nearest(f){for(let d=0;d<N;d++){if(f-d>=0&&ok[f-d])return f-d;if(f+d<N&&ok[f+d])return f+d}return -1}
+function draw(f){
+  const n=nearest(f);if(n<0||n===drawn)return;drawn=n;
+  const im=imgs[n],W=cv.width,H=cv.height,s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;
+  const fx=W<H?0.42:0.5; // keep the drive in view on portrait screens
+  const x=Math.min(0,Math.max(W-w,W/2-w*fx));
+  cx.drawImage(im,x,(H-h)/2,w,h);
+}
+function progress(){const r=hero.getBoundingClientRect(),run=r.height-innerHeight;return Math.min(1,Math.max(0,-r.top/run))}
+function onScroll(){
+  const p=progress();
+  target=Math.min(1,p/0.9)*(N-1);
+  caps.forEach(c=>c.classList.toggle('on',p>=+c.dataset.from&&p<+c.dataset.to));
+  steps.forEach(s=>s.classList.toggle('done',p>=+s.dataset.at));
+  const past=scrollY>innerHeight*.5;
+  nav.classList.toggle('solid',past);mbar.classList.toggle('on',scrollY>hero.offsetHeight-innerHeight*.6);
+}
+function tick(){cur+=reduce?(target-cur):(target-cur)*0.2;if(Math.abs(target-cur)<.05)cur=target;draw(Math.round(cur));requestAnimationFrame(tick)}
+addEventListener('scroll',onScroll,{passive:true});
+const ro=new ResizeObserver(()=>{size();onScroll()});ro.observe(cv);
+size();onScroll();tick();
+
+/* ---------- before / after ---------- */
+const ba=document.getElementById('ba'), baR=document.getElementById('baRange');
+baR.addEventListener('input',()=>ba.style.setProperty('--x',baR.value+'%'));
+
+/* ---------- paving designer ---------- */
+const PATTERNS=[{id:'hb45',name:'Herringbone 45°'},{id:'hb90',name:'Herringbone 90°'},{id:'basket',name:'Basketweave'},{id:'stretch',name:'Stretcher bond'}];
+const COLOURS=[
+  {id:'charcoal',name:'Charcoal',tones:['#3c4043','#363a3d','#43474a','#3f4346'],dot:'#3c4043'},
+  {id:'brindle',name:'Brindle',tones:['#7a4a36','#8f5b40','#4c3b35','#9c6a4a','#5e4033'],dot:'linear-gradient(135deg,#8f5b40 50%,#4c3b35 50%)'},
+  {id:'silver',name:'Silver granite',tones:['#9c9e9c','#a7a8a5','#8f918f','#b1b1ad'],dot:'#a2a3a0'},
+  {id:'buff',name:'Buff',tones:['#c9a874','#bf9c66','#d2b27e','#b8955f'],dot:'#c9a874'}];
+const BORDERS=COLOURS.filter(c=>c.id!=='buff');
+const state={pattern:'hb45',colour:'charcoal',border:'charcoal'};
+function chips(el,list,key,dots){
+  el.innerHTML=list.map(o=>`<label><input type="radio" name="${key}" value="${o.id}" ${state[key]===o.id?'checked':''}><span>${dots?`<i class="dot" style="background:${o.dot}"></i>`:''}${o.name}</span></label>`).join('');
+  el.addEventListener('change',e=>{state[key]=e.target.value;paint()});
+}
+chips(document.getElementById('patterns'),PATTERNS,'pattern',false);
+chips(document.getElementById('colours'),COLOURS,'colour',true);
+chips(document.getElementById('borders'),BORDERS,'border',true);
+const pv=document.getElementById('pave'), pc=pv.getContext('2d');
+function rng(seed){return()=>{seed=(seed*16807)%2147483647;return seed/2147483647}}
+function block(g,x,y,w,h,tones,r){
+  g.fillStyle=tones[Math.floor(r()*tones.length)];
+  g.fillRect(x+1.5,y+1.5,w-3,h-3);
+  g.fillStyle='rgba(255,255,255,.07)';g.fillRect(x+1.5,y+1.5,w-3,2);
+  g.fillStyle='rgba(0,0,0,.12)';g.fillRect(x+1.5,y+h-3.5,w-3,2);
+}
+function paint(){
+  const W=pv.width,H=pv.height,u=22,B=2*u+6,r=rng(7);
+  const col=COLOURS.find(c=>c.id===state.colour).tones, bor=COLOURS.find(c=>c.id===state.border).tones;
+  pc.fillStyle='#cdbf9c';pc.fillRect(0,0,W,H);
+  pc.save();pc.beginPath();pc.rect(B,B,W-2*B,H-2*B);pc.clip();
+  const p=state.pattern;
+  if(p==='stretch'){for(let y=0,row=0;y<H;y+=u,row++)for(let x=(row%2?-u:0);x<W;x+=2*u)block(pc,x,y,2*u,u,col,r)}
+  else if(p==='basket'){for(let j=0;j*2*u<H;j++)for(let i=0;i*2*u<W;i++){const x=i*2*u,y=j*2*u;if((i+j)%2){block(pc,x,y,2*u,u,col,r);block(pc,x,y+u,2*u,u,col,r)}else{block(pc,x,y,u,2*u,col,r);block(pc,x+u,y,u,2*u,col,r)}}}
+  else{
+    if(p==='hb45'){pc.translate(W/2,H/2);pc.rotate(Math.PI/4);pc.translate(-W/2,-H/2)}
+    const R=Math.ceil(Math.hypot(W,H)/u)+4;
+    for(let n=-R;n<R;n++)for(let m=-R/2;m<R/2;m++){
+      const x=n*u-m*2*u, y=n*u+m*2*u;
+      if(x<-3*u-W*.5||x>W*1.5||y<-3*u-H*.5||y>H*1.5)continue;
+      block(pc,x,y,2*u,u,col,r);block(pc,x,y+u,u,2*u,col,r);
+    }
+  }
+  pc.restore();
+  // soldier-course border
+  const L=u;
+  for(let x=0;x<W;x+=L){block(pc,x,0,L,B,bor,r);block(pc,x,H-B,L,B,bor,r)}
+  for(let y=B;y<H-B;y+=L){block(pc,0,y,B,L,bor,r);block(pc,W-B,y,B,L,bor,r)}
+  // soft evening light
+  const g=pc.createLinearGradient(0,0,W,H);g.addColorStop(0,'rgba(255,214,150,.16)');g.addColorStop(.6,'rgba(255,214,150,0)');g.addColorStop(1,'rgba(0,0,0,.18)');pc.fillStyle=g;pc.fillRect(0,0,W,H);
+  const P=PATTERNS.find(x=>x.id===p).name, C=COLOURS.find(c=>c.id===state.colour).name, Bn=COLOURS.find(c=>c.id===state.border).name;
+  document.getElementById('picked').textContent=`${P} in ${C.toLowerCase()}, with a ${Bn.toLowerCase()} border.`;
+  calc();
+}
+
+/* ---------- price guide ---------- */
+const $=id=>document.getElementById(id);
+const RATE={block:[65,85],tar:[40,55],resin:[72,98]};
+const NAMES={block:'block paving',tar:'tarmac',resin:'resin-bound gravel'};
+function pair(a,b){const sync=(from,to)=>from.addEventListener('input',()=>{to.value=from.value;calc()});sync(a,b);sync(b,a)}
+pair($('len'),$('lenR'));pair($('wid'),$('widR'));
+['surface','xDig','xDrain','xKerb','xLights'].forEach(id=>$(id).addEventListener('change',calc));
+const eur=v=>'€'+(Math.round(v/50)*50).toLocaleString('en-IE');
+let summary='';
+function calc(){
+  const l=Math.max(0,+$('len').value||0), w=Math.max(0,+$('wid').value||0), a=l*w, s=$('surface').value;
+  let [lo,hi]=RATE[s].map(v=>v*a);
+  if(s==='block'&&state.pattern.startsWith('hb')){lo+=4*a;hi+=6*a}
+  if($('xDig').checked){lo+=15*a;hi+=22*a}
+  if($('xDrain').checked){lo+=420;hi+=680}
+  if($('xKerb').checked){lo+=30*l;hi+=40*l}
+  if($('xLights').checked){lo+=380;hi+=620}
+  lo=Math.max(lo,1500);hi=Math.max(hi,2200);
+  $('price').textContent=a?`${eur(lo)} – ${eur(hi)}`:'€0';
+  const design=s==='block'?`${PATTERNS.find(x=>x.id===state.pattern).name.toLowerCase()} in ${COLOURS.find(c=>c.id===state.colour).name.toLowerCase()}`:NAMES[s];
+  summary=`${a.toFixed(a%1?1:0)} m² of ${design}`;
+  $('what').textContent=`For about ${summary}.`;
+}
+$('useDesign').addEventListener('click',()=>{$('surface').value='block';calc()});
+$('lead').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('nm').value.trim(), ph=$('ph').value.trim();
+  if(!n||ph.replace(/\D/g,'').length<7){$('err').style.display='block';(n?$('ph'):$('nm')).focus();return}
+  $('err').style.display='none';
+  $('thanksTxt').textContent=`Thanks, ${n.split(' ')[0]}. We'll ring you on ${ph} (${$('when').value.toLowerCase()}) to book a survey for ${summary}, guide price ${$('price').textContent}.`;
+  $('result').classList.add('sent');
+});
+paint();
+}
+</script>
+</body>
+</html>
