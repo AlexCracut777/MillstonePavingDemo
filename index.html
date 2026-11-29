@@ -102,15 +102,14 @@ a{color:inherit}
 /* before/after */
 .dark{background:var(--slate);color:var(--on-slate)}
 .dark .lead{color:#b9bdbf}
-.ba{position:relative;margin-top:32px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#111;user-select:none;touch-action:pan-y}
-.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba{position:relative;margin-top:32px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#111;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
 .ba .top{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
 .ba .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:var(--yellow);pointer-events:none}
 .ba .knob{position:absolute;top:50%;left:var(--x,50%);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.35)}
-.ba .tag{position:absolute;top:14px;padding:4px 10px;border-radius:4px;background:rgba(20,23,25,.75);color:#fff;font-size:14px;font-weight:700}
+.ba .tag{position:absolute;top:14px;pointer-events:none;padding:4px 10px;border-radius:4px;background:rgba(20,23,25,.75);color:#fff;font-size:14px;font-weight:700}
 .ba .tl{left:14px}.ba .tr{right:14px}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.ba:has(input:focus-visible){outline:3px solid var(--yellow);outline-offset:3px}
+.ba:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .note{font-size:13.5px;color:var(--mute);margin-top:12px}
 .dark .note{color:#9da2a5}
 
@@ -142,8 +141,9 @@ input[type=range]{width:100%;accent-color:#2b3034;height:28px}
 .checks label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:15.5px;cursor:pointer;border-top:1px solid rgba(42,38,32,.15)}
 .checks input{width:22px;height:22px;margin:2px 0 0;accent-color:#2b3034;flex:none}
 .checks em{font-style:normal;opacity:.7;margin-left:auto;white-space:nowrap;padding-left:12px}
-.result{background:var(--slate);color:var(--on-slate);border-radius:8px;padding:clamp(20px,3vw,32px)}
-.result .price{font-size:clamp(36px,5vw,56px);font-weight:900;font-variation-settings:"wdth" 116;line-height:1;margin:6px 0 10px;white-space:nowrap}
+.result{background:var(--slate);color:var(--on-slate);border-radius:8px;padding:clamp(20px,3vw,32px);container-type:inline-size}
+.result .price{font-size:clamp(28px,4vw,48px);font-size:clamp(26px,calc(100cqi / (var(--n,15) * .6)),56px);font-weight:900;font-variation-settings:"wdth" 116;line-height:1.08;margin:6px 0 10px}
+.result .price span{display:inline-block;white-space:nowrap}
 .result .what{color:#c9ccce;margin:0 0 18px}
 .result .fine{font-size:13.5px;color:#9da2a5;margin:14px 0 0}
 .result form{margin-top:22px;border-top:1px solid #4a5055;padding-top:22px}
@@ -272,13 +272,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
   <div class="wrap">
     <h2>Same drive, five days apart</h2>
     <p class="lead">Drag the yellow handle to compare. The front of the house didn't change; the drive did.</p>
-    <div class="ba" id="ba" style="--x:50%">
-      <img src="img/after.webp" alt="After: a new charcoal herringbone block-paved driveway with a dark border, in evening sun." loading="lazy">
-      <img class="top" src="img/before.webp" alt="Before: a cracked tarmac driveway with weeds and puddles." loading="lazy">
+    <div class="ba" id="ba" style="--x:50%" role="slider" tabindex="0" aria-label="Compare before and after. Use left and right arrows." aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <img draggable="false" src="img/after.webp" alt="After: a new charcoal herringbone block-paved driveway with a dark border, in evening sun." loading="lazy">
+      <img draggable="false" class="top" src="img/before.webp" alt="Before: a cracked tarmac driveway with weeds and puddles." loading="lazy">
       <span class="tag tl">Before</span><span class="tag tr">After</span>
       <div class="bar"></div>
       <div class="knob" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f2326" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
-      <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Compare before and after: slide left for after, right for before">
     </div>
     <p class="note">Sample project images for this demo site.</p>
   </div>
@@ -437,8 +436,14 @@ const ro=new ResizeObserver(()=>{size();onScroll()});ro.observe(cv);
 size();onScroll();tick();
 
 /* ---------- before / after ---------- */
-const ba=document.getElementById('ba'), baR=document.getElementById('baRange');
-baR.addEventListener('input',()=>ba.style.setProperty('--x',baR.value+'%'));
+const ba=document.getElementById('ba');let dragging=false;
+const setX=v=>{v=Math.max(0,Math.min(100,v));ba.style.setProperty('--x',v+'%');ba.setAttribute('aria-valuenow',Math.round(v))};
+const fromEvent=e=>{const r=ba.getBoundingClientRect();setX((e.clientX-r.left)/r.width*100)};
+ba.addEventListener('pointerdown',e=>{dragging=true;try{ba.setPointerCapture(e.pointerId)}catch(_){}fromEvent(e)});
+ba.addEventListener('pointermove',e=>{if(dragging)fromEvent(e)});
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>ba.addEventListener(t,()=>{dragging=false}));
+ba.addEventListener('dragstart',e=>e.preventDefault());
+ba.addEventListener('keydown',e=>{const v=+ba.getAttribute('aria-valuenow'),k={ArrowLeft:v-5,ArrowRight:v+5,Home:0,End:100}[e.key];if(k!==undefined){setX(k);e.preventDefault()}});
 
 /* ---------- paving designer ---------- */
 const PATTERNS=[{id:'hb45',name:'Herringbone 45°'},{id:'hb90',name:'Herringbone 90°'},{id:'basket',name:'Basketweave'},{id:'stretch',name:'Stretcher bond'}];
@@ -511,7 +516,7 @@ function calc(){
   if($('xKerb').checked){lo+=30*l;hi+=40*l}
   if($('xLights').checked){lo+=380;hi+=620}
   lo=Math.max(lo,1500);hi=Math.max(hi,2200);
-  $('price').textContent=a?`${eur(lo)} – ${eur(hi)}`:'€0';
+  const pe=$('price');if(a){const s1=document.createElement('span'),s2=document.createElement('span');s1.textContent=eur(lo);s2.textContent='– '+eur(hi);pe.replaceChildren(s1,' ',s2)}else pe.textContent='€0';pe.style.setProperty('--n',Math.max(pe.textContent.length,8));
   const design=s==='block'?`${PATTERNS.find(x=>x.id===state.pattern).name.toLowerCase()} in ${COLOURS.find(c=>c.id===state.colour).name.toLowerCase()}`:NAMES[s];
   summary=`${a.toFixed(a%1?1:0)} m² of ${design}`;
   $('what').textContent=`For about ${summary}.`;
